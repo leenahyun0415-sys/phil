@@ -7885,3 +7885,15 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   say whether the RECORDED OUTCOME TOKEN won, not whether the estimate was good. Take the
   resolved side from `outcome_won`, then compute own−mid with y = 1 iff
   `outcome_won == outcome`. A low est on a LOST Yes row is a good forecast.
+
+## In-play forecast rows: the score source must be at least as fresh as the book (RETRO-20261130-0105)
+
+- Evidence: `4d1188525b21` Davis Cup Alcaraz v Cobolli, recorded .88 from a 19:01 GMT
+  VAVEL line (6-2 5-5) while the CLOB stood at .944/.955. Alcaraz won; own dBrier +0.012
+  vs mid. Thirty seconds later the same tick's Spain row `32b92ecbbbb0` read that same book
+  as "ahead of the feed" and used P(rubber) ~.93. So the tick held two inconsistent beliefs
+  about one match, and the recorded one was the stale one.
+- Research check, not an estimation rule: before recording an in-play row, if the live book
+  has moved past what the newest score source can explain, refresh the score (`core/odds.py
+  scores <sport>` where covered) or do not record that row. Related rows in the same tick
+  must use the same in-play read. One case is not enough to set a number.
