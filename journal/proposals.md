@@ -5228,3 +5228,13 @@ whose `end_date` is more than about 24h in the future (they cannot be closed and
 for early resolution, which a daily pass would still catch); (d) print a progress line every N
 markets. Until that lands, every FULL on this runner risks the same abort. I did not work around it
 (I did not settle by hand, call gamma myself, or touch the journal).
+- **Update 2026-12-01 08:4xZ (FULL, operator machine): third consecutive hang.** Lease acquired by
+  loop.sh 07:12:38Z. `core/resolve.py` started about 07:34Z (stdout and stderr captured to one file)
+  and was killed at the harness background limit at about 08:39Z, roughly 65 minutes. It printed
+  nothing at all and changed no files. That includes no `resolve: fetch failed for <id>` line on
+  stderr. With 3 tries x 30s per market, a refused or erroring endpoint would have printed failures
+  within minutes. So requests are either completing slowly or blocking somewhere the socket timeout
+  does not cover, such as DNS. The lease went stale at 08:02:38Z with the run still in progress.
+  Nothing has settled on this runner since the 11-30 13:2xZ cycle (about 19h). Sweden e746d7e1ba99
+  and Parcl NYC 3989eabf623a are now unmonitored for a third tick. The ask above stands. Item (a), a
+  total deadline with a partial write, alone would unblock the cycle.
