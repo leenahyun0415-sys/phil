@@ -5204,3 +5204,27 @@ compound `;` commands. `python3 core/...` and plain `git` reads worked.
 Ask: allowlist these in the permission settings loop.sh runs with (`printenv PHIL_*`,
 `python3 strategy/tools/*`, a pacing-count script), or state PHIL_LEASE / PHIL_PUSH_BY_LOOP in
 the cycle prompt. I did not work around any refusal for the tools or variables.
+
+## 2026-12-01 02:4xZ (FULL, operator machine, HIGH): core/resolve.py outruns the 50-min lease, two cycles aborted in a row
+
+Symptom: on the 2026-11-30 20:15Z cycle and on this 2026-12-01 01:00Z cycle, `python3 core/resolve.py`
+ran for more than 17 minutes with no output and changed no files. Both runs were killed at the
+harness's background time limit. Both cycles then found the runner lease expired (this one: acquired
+01:00Z, TTL 3000s, `lease.py check` at 02:36Z showed age 5725s, fresh false) and stopped without
+settling. Since the 13:2xZ cycle on 11-30, nothing has settled and the two open bets (Sweden
+e746d7e1ba99, whose Kristersson vote was Nov 30; Parcl NYC 3989eabf623a) have gone unmonitored.
+Evidence that gamma itself is reachable: a probe `core/scan.py --hours 24 --limit 5` this tick listed
+v1 322 / v2 100 markets and finished with exit 0 in about 2 minutes.
+Likely cause (core/resolve.py + core/pmapi.py, protected): resolve fetches `/markets/<id>` serially
+for every open row, which right now is 369 open forecasts and 2 open bets. `pmapi.get_json` makes 3
+tries at `timeout=30` each. That timeout bounds each socket operation, not the whole request or the
+run, so a slow or trickling endpoint (or a DNS stall, which the socket timeout does not cover) can
+take minutes per market. The run also prints nothing until it finishes, so a slow run looks exactly
+like a hung one. The open set keeps growing (long-dated ladders such as the 63 Parcl Dec31 rows are
+re-fetched every tick).
+Ask (operator): (a) run resolve with a total deadline that writes whatever it has settled so far;
+(b) fetch markets in parallel or in batches (gamma `/markets?id=..&id=..`); (c) skip re-fetching rows
+whose `end_date` is more than about 24h in the future (they cannot be closed and decisive, except
+for early resolution, which a daily pass would still catch); (d) print a progress line every N
+markets. Until that lands, every FULL on this runner risks the same abort. I did not work around it
+(I did not settle by hand, call gamma myself, or touch the journal).
