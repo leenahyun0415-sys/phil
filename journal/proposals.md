@@ -5238,3 +5238,10 @@ markets. Until that lands, every FULL on this runner risks the same abort. I did
   Nothing has settled on this runner since the 11-30 13:2xZ cycle (about 19h). Sweden e746d7e1ba99
   and Parcl NYC 3989eabf623a are now unmonitored for a third tick. The ask above stands. Item (a), a
   total deadline with a partial write, alone would unblock the cycle.
+
+## 2026-12-03 19:49Z — core/resolve.py no longer finishes inside a lease window
+Evidence: 01:57Z cycle log records resolve at ~6 min; the 19:12Z-lease FULL ran `python3 core/resolve.py`
+for >20 min until the harness killed it, with zero ledger/forecast writes (git status clean). Open forecasts: 234.
+With a 50-min lease, a 20+ min settle step leaves no room for scan/research, and two FULL ticks today were
+already shortened for TTL. Ask: profile resolve.py (per-market gamma fetch timeouts? serial requests over all
+open forecasts?) and add per-request timeouts / batching or an incremental "only markets past endDate" pass.
