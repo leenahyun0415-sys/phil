@@ -7897,3 +7897,19 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   has moved past what the newest score source can explain, refresh the score (`core/odds.py
   scores <sport>` where covered) or do not record that row. Related rows in the same tick
   must use the same in-play read. One case is not enough to set a number.
+
+## Say-the-word: price the occurrence term separately (RETRO-20261204-0715)
+
+- Evidence: 15 rows on the Huang GTC Washington DC keynote markets (end 12-01) all resolved
+  No; own − mid summed to about +1.20. The 11-24 rows (`5ba8bd4aebd8` money-words .50 vs .31,
+  `c046dfbe562f` "Trump" .85 vs .52, "AI 30+" .93 vs .74, "Vera Rubin" .85 vs .70) priced
+  P(word | keynote) from good transcript base rates, but they treated the keynote as certain.
+  CNBC (11-24) later reported that Ian Buck took the slot (`0be64e120117`, P(Huang keynote) ≈
+  .28), and those superseding rows were roughly at the mid.
+- Research checklist, not an estimation rule (it decomposes the honest belief and shades
+  nothing): for every "will X say W during EVENT" row, write in the note
+  `occ=<P(X speaks at EVENT in window)>` and `cond=<P(W | speaks)>`, with est = occ × cond
+  (plus any resolution-rule path for No-event). Confirm X's slot from a schedule, agenda or
+  press source dated within 48h of recording. With no such source, occ is capped at the
+  event's historical hold rate, and the row says `occ unconfirmed`. A "keynote" title
+  alone does not confirm the speaker.
