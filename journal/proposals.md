@@ -5245,3 +5245,12 @@ for >20 min until the harness killed it, with zero ledger/forecast writes (git s
 With a 50-min lease, a 20+ min settle step leaves no room for scan/research, and two FULL ticks today were
 already shortened for TTL. Ask: profile resolve.py (per-market gamma fetch timeouts? serial requests over all
 open forecasts?) and add per-request timeouts / batching or an incremental "only markets past endDate" pass.
+
+## 2026-12-04 01:57Z — resolve.py killed again, second consecutive FULL with zero settlement
+Evidence: lease acquired 01:07:38Z; `python3 core/resolve.py` started ~01:21Z, printed nothing and wrote
+nothing for ~22 min until the harness killed it at its background limit (git status clean afterwards).
+Open forecasts now 242 (234 at 19:49Z). The 01:57Z-12-03 run finished in ~6 min, so growth alone (+8 rows)
+does not explain a jump to >20 min: pmapi.get_json allows 3 x 30 s + backoff per market and resolve fetches
+serially, so a slow gamma endpoint costs up to ~95 s per market. Nothing has settled on this runner since
+12-03 01:57Z (~24h). Ask (repeats the earlier item (a)): a total deadline with a partial write, plus a
+progress line per N markets so a stall is visible, would unblock every FULL on this runner.
