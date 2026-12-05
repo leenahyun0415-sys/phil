@@ -7450,6 +7450,11 @@ with the one-liner in journal/retros/DEEP-2026-10-21.md.
   run `strategy/tools/quote.py` immediately before `forecast.py record`; if the book sits
   >=0.95 or <=0.05, find the transcript/clip first, and if none is found, write the
   post-event book into the note and weigh it as evidence of what was said.
+- **Order matters: quote first, record second** (RETRO-20261205-1925). Trump "Golden Dome"
+  `d6eb478c9212` was recorded at 0.45 after the speech from a stale ~0.385 in the note; core
+  captured 0.06 at record, the quote run 8s later produced the 0.12 revision, and it resolved
+  No (+0.199 Brier on the revised-away row). A price remembered from earlier research is not
+  a re-quote.
 
 ## DEEP-2026-11-06 rulings
 
