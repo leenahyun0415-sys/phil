@@ -56,6 +56,10 @@ Consequences, stated once:
   the estimator's output.
 - Bet GATES are not estimation rules and stay binding: min_edge, max_spread, outside-view
   veto, wide-spread veto, category-bar, comparables gate, Yes-side say-the-word suspension.
+  Skip label for that suspension is exactly `say-the-word-yes-suspended` (17 rows) — it also
+  covers `trump-mention` Yes-side rows (RETRO-20261205-0105: 5ef06865a994 was logged as
+  `bet-suspended-yes-side` and landed in its own n=1 score.py skip slice, outside the
+  suspension's grade).
 - Base-rate ESTIMATORS (Laplace on a market-series, transcript counts, seat models) are how
   you form the raw estimate, not rules on top of it. But note (DEEP-2026-10-23): when the raw
   frequency k/n alone sits within min_edge of the ask and only Laplace's pull toward 0.5
