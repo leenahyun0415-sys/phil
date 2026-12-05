@@ -5254,3 +5254,13 @@ does not explain a jump to >20 min: pmapi.get_json allows 3 x 30 s + backoff per
 serially, so a slow gamma endpoint costs up to ~95 s per market. Nothing has settled on this runner since
 12-03 01:57Z (~24h). Ask (repeats the earlier item (a)): a total deadline with a partial write, plus a
 progress line per N markets so a stall is visible, would unblock every FULL on this runner.
+- **Update 2026-12-05 08:2xZ (FULL, operator machine): fourth hang in six FULLs.** Lease acquired by
+  loop.sh 07:06:17Z. `python3 core/resolve.py` started ~07:08Z, ran 10 min in the foreground, then was moved
+  to the background and killed at the harness limit (~20 min more). It printed nothing and wrote nothing
+  (git status clean). By then it was 08:16Z: the lease had been stale since 07:56Z (age 4196s), so the FULL
+  stopped there. The pattern alternates. 12-04 07:10Z finished in under 2 min and 13:14Z was fast, but the
+  12-03 19:49Z, 12-04 01:57Z and this ~07Z tick all hung. Three of the four hangs were on the 01Z/07Z/19Z
+  ticks, which points to slow gamma at those hours more than to row count. A slow run also uses up the
+  lease before anything else can run. Ask (a), a total deadline with a partial write, stands. A second
+  option: have loop.sh run resolve.py before it takes the lease, so a slow settle doesn't use up the
+  research window.
