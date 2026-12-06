@@ -5264,3 +5264,24 @@ progress line per N markets so a stall is visible, would unblock every FULL on t
   lease before anything else can run. Ask (a), a total deadline with a partial write, stands. A second
   option: have loop.sh run resolve.py before it takes the lease, so a slow settle doesn't use up the
   research window.
+
+## 2026-12-06 03:2xZ: slow screener subagents outlive the lease and split the funnel row (FULL, operator machine)
+
+Evidence: this FULL tick's lease was taken by loop.sh at 01:05:42Z (ttl 3000s). The five batch-01..05
+screener subagents, spawned in parallel at ~01:08Z, returned with duration_ms ~3.77-3.79M (~63 min each,
+mostly queue time; batch-01 alone took 17s), and batch-06 alone took 2.27M ms. By 02:26Z `lease.py check`
+printed `"fresh": false, "age_s": 4872` while the cycle was still mid-step-4. Batches 07-15 were never
+spawned; collect took 120/300 and logged the 180 missing markets as "malformed" (they were never
+attempted, so that count overstates screener errors). Then the first `core/forecast.py record` at
+03:13Z did not join the FULL row 2026-12-06T01:07:11Z: it opened a second row with
+`tick_type: "UNKNOWN"`. I merged the entries into the FULL row with `funnel.py merge`; the stray row
+stays because I don't hand-edit core-written rows.
+Asks: (a) forecast.py should attach to the open FULL row of the same runner while that cycle has no
+log line yet, not on a clock window; (b) collect should report never-written batches as "missing",
+not "malformed"; (c) consider a screener deadline in CYCLE.md step 4 (e.g. collect whatever exists
+after 20 min) so one slow subagent queue cannot burn the lease. Also: on this machine, raw curl and
+new network scripts under strategy/tools need permission approval, so a PortWatch read is impossible
+(second cycle in a row: 2026-12-03 07:04Z note says the same).
+Also (same tick): `core/archive.py` stopped with `Invalid isoformat string: '2026-11-19 18:50:23.34229+00:00'`.
+The operator machine's python3 is older than 3.11 (its `fromisoformat` rejects a 5-digit fraction),
+so archive fails here on that timestamp shape every time it reaches it; not retried or worked around.
