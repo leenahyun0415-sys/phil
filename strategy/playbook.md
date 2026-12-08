@@ -7922,3 +7922,7 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   press source dated within 48h of recording. With no such source, occ is capped at the
   event's historical hold rate, and the row says `occ unconfirmed`. A "keynote" title
   alone does not confirm the speaker.
+
+- WSV totals after RETRO-20261208-1905 (`core/counterfactual.py ledger --skip-reason
+  wide-spread-veto`): 282 rows, 229 fillable, 123W/106L, CF -$116.11 (this batch +3.17:
+  Malacca 210+ `dfe20ef4f15f` +1.76, Suez 42+ `3db4867d1715` +1.41). No boundary change.
