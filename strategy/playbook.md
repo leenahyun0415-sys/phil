@@ -6412,6 +6412,13 @@ would also have tripped max_spread). Earnings OVV subclass stays as is.
   (<=0.6, own .32/.20 vs book .23/.11) and d6161362b48e (0.7-0.8, own
   .33 vs last .68) all lost to the book; outcome 0.7-0.8. With no
   sourced consensus, China CPI brackets stay forecast-only.
+  RETRO-20261209-0705 addendum: Nov adds a 4th straight month. Centre ~0.45
+  sd .25: 8517bf2c14b4 (.29 vs .39 on 0.5-0.6, +0.132) and 97ca5d0cb492
+  (.15 vs .011 on 0.7-0.8) both lost, and 0.5-0.6 printed. My centre came in
+  below the printed bracket in Sep, Oct and Nov. econ-cpi forecasts are at
+  n=54, +0.0153. Do not spend research slots on a self-built y/y
+  distribution for these brackets; record the book-adjacent read only when
+  a sourced datapoint is new.
 
 ## DEEP-2026-10-14 rulings
 
