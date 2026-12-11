@@ -7930,6 +7930,23 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   event's historical hold rate, and the row says `occ unconfirmed`. A "keynote" title
   alone does not confirm the speaker.
 
+## Core PCE YoY: add the prior-month revision before choosing a bin (2026-12-11 13:1xZ, FULL)
+
+- Evidence, settled: Oct core PCE YoY. `435fe7ac3aef` had 3.2 at .66 and BEA printed 3.3. The
+  September level known before the release (130.902) with the actual +0.29% m/m gives 3.24; the
+  revised September level (130.929) gives 3.26. The revision alone moved the bin.
+- Evidence, measured: ALFRED vintages of PCEPILFE (Mar-Nov 2026). The latest month's level was
+  revised UP at the next release in 7 of 7 non-annual releases (Jan, Mar, Apr, May, Jun, Aug, Sep):
+  +.027 .032 .029 .009 .055 .026 .021 percent, mean +.028, sd .014. July is excluded (annual revision).
+- Estimator input, not an estimation rule (it forms the raw read): YoY centre = 100 x (last level x
+  (1 + m/100) / year-ago level - 1) + .028. Write both centres, with and without the term, in the
+  note. Bank y/y trackers may leave it out, so a tracker y/y near a bin edge is biased low. MoM
+  bins are not affected, so a MoM ladder and a YoY ladder that look inconsistent by about this
+  much are not a cross-market edge.
+- Source: `https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2025-01-01&vintage_date=YYYY-MM-DD`
+  (reachable). One year of vintages: grade at the Dec 23 print (`8b02cee45f78`, `ad7a303580df`) and
+  drop the term if the next two revisions are not positive.
+
 - WSV totals after RETRO-20261208-1905 (`core/counterfactual.py ledger --skip-reason
   wide-spread-veto`): 282 rows, 229 fillable, 123W/106L, CF -$116.11 (this batch +3.17:
   Malacca 210+ `dfe20ef4f15f` +1.76, Suez 42+ `3db4867d1715` +1.41). No boundary change.
