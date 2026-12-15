@@ -7955,3 +7955,14 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   dBrier +0.0270 (this batch +2.58: UK unemployment <=4.5% `2a947758fb4b`). No boundary change.
 - Category tag: unemployment-rate prints are `econ-jobs`, not `macro-unemployment`. The UK Aug-Oct
   event was split across both (RETRO-20261215-1315). Existing rows are not rewritten.
+
+## Read the full rules before recording a row (RETRO-20261215-1905)
+
+- Evidence: `eb4133abd180` "Russia and Ukraine hold any diplomatic meeting by Dec 15" was recorded at
+  .42 vs .555 with the rules truncated (`rules-unverified`). The full text counts humanitarian
+  meetings; reading it moved the next row to .93 (`80d4e9a066cb`). It resolved Yes (+.138 vs mid).
+- Research check, not an estimation rule: scan text is truncated, so fetch the full description
+  before recording any row whose outcome turns on a definition ("any", "major", "meeting"). If it
+  cannot be read, record no row. `rules-unverified` is not a skip label for a recorded estimate.
+- WSV totals after RETRO-20261215-1905: 284 rows, 231 fillable, 125W/106L, CF -$111.25 (no -144.92,
+  yes +33.66), dBrier -0.0329 (this batch: `7081b8af2c17` +2.04). No boundary change.
