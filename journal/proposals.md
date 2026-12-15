@@ -5285,3 +5285,14 @@ new network scripts under strategy/tools need permission approval, so a PortWatc
 Also (same tick): `core/archive.py` stopped with `Invalid isoformat string: '2026-11-19 18:50:23.34229+00:00'`.
 The operator machine's python3 is older than 3.11 (its `fromisoformat` rejects a 5-digit fraction),
 so archive fails here on that timestamp shape every time it reaches it; not retried or worked around.
+
+## 2026-12-15 07:0xZ: an early collect is irreversible (FULL, operator machine)
+
+Evidence: in cycle 2026-12-15T07:01:05Z I ran `core/screen.py collect` while batches 11-15 were still
+running. My error: CYCLE.md step 4 says to wait for every subagent. It logged those 100 markets as
+"malformed" and wrote the `.collected` marker. All 15 out files existed shortly afterwards, but collect
+refuses a second run, so the screener log keeps 100 false error rows. I did not remove the marker.
+This cycle's screener error rate should not be read as subagent failures.
+Asks: (a) collect should refuse, writing nothing, when an out file is missing, unless a flag such as
+--allow-missing is passed; (b) repeats ask (b) of the 2026-12-06 entry: report unwritten batches as
+"missing", not "malformed".
