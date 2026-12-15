@@ -7950,3 +7950,8 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
 - WSV totals after RETRO-20261208-1905 (`core/counterfactual.py ledger --skip-reason
   wide-spread-veto`): 282 rows, 229 fillable, 123W/106L, CF -$116.11 (this batch +3.17:
   Malacca 210+ `dfe20ef4f15f` +1.76, Suez 42+ `3db4867d1715` +1.41). No boundary change.
+- OVV totals after RETRO-20261215-1315 (`core/counterfactual.py ledger --skip-reason
+  outside-view-veto`): 350 rows, 340 fillable, 141W/199L, CF +$225.04 (no +182.64, yes +42.40),
+  dBrier +0.0270 (this batch +2.58: UK unemployment <=4.5% `2a947758fb4b`). No boundary change.
+- Category tag: unemployment-rate prints are `econ-jobs`, not `macro-unemployment`. The UK Aug-Oct
+  event was split across both (RETRO-20261215-1315). Existing rows are not rewritten.
