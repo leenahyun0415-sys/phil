@@ -7966,3 +7966,23 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   cannot be read, record no row. `rules-unverified` is not a skip label for a recorded estimate.
 - WSV totals after RETRO-20261215-1905: 284 rows, 231 fillable, 125W/106L, CF -$111.25 (no -144.92,
   yes +33.66), dBrier -0.0329 (this batch: `7081b8af2c17` +2.04). No boundary change.
+
+## PortWatch weekly sums: measured level and spread (RETRO-20261216-0105)
+
+- Estimator input, not an estimation rule. Mon-Sun sums of `n_total`, weeks of Oct 26 to Dec 7.
+  Weeks before Nov 16 come from earlier forecast notes, the rest from the feed on 12-16 (the Hormuz
+  Nov 23 week read 10 in the early note and 12 now, so recent weeks get revised):
+
+  | feed | weekly sums | mean | sd |
+  |---|---|---|---|
+  | Panama | 191 191 197 194 189 195 198 | 193.6 | 3.4 |
+  | Bab el-Mandeb | 191 184 179 189 178 210 184 | 187.9 | 10.8 |
+  | Hormuz | 32 27 16 19 12 19 26 | 21.6 | 7.0 |
+
+- Evidence: the first Hormuz 12+ row for the Dec 7 week used a centre of 13 and an sd of 5, and the
+  week printed 26 (`d85578d5f981` .50 vs .765, +.195). Use an sd of at least the measured one, and do
+  not extrapolate a short downtrend. Hormuz is bursty: single days of 7, 8 and 12 sit among days of
+  0 to 2, so price "N+ on any day" from the count of such days.
+- The feed was published through Sunday Dec 13 by Wednesday 01Z. Extend the table each week.
+- OVV totals after this retro: 356 rows, 345 fillable, 142W/203L, CF +$209.48, dBrier +0.0278. WSV:
+  285 rows, 232 fillable, 126W/106L, CF -$110.08, dBrier -0.0336. No boundary change.
