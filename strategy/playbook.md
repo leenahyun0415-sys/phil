@@ -7986,3 +7986,15 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
 - The feed was published through Sunday Dec 13 by Wednesday 01Z. Extend the table each week.
 - OVV totals after this retro: 356 rows, 345 fillable, 142W/203L, CF +$209.48, dBrier +0.0278. WSV:
   285 rows, 232 fillable, 126W/106L, CF -$110.08, dBrier -0.0336. No boundary change.
+
+## Live quote and same-day pricing source before a bet row (RETRO-20261216-0705)
+
+- Research checks, not estimation rules. n=1 each.
+- A Gamma snapshot taken around a release is stale. UK Nov CPI printed 07:00Z Dec 16; Gamma showed the
+  winning bracket at .20/.54 (updated 06:59Z), and a few minutes later the live book was .998/.999
+  (`70ce0874c900`). Do not count on a post-print fill at the pre-print price, and compare the
+  Gamma `updatedAt` with the release time before labelling a row `bet`.
+- For a central-bank bet, get implied odds dated the same day from two sources. `1fe12639a155` was
+  entered on 70-72pct hike pricing, one of the two sources undated; the next morning another desk had
+  89-92pct before CPI. If sources differ by more than the claimed edge, there is no bet.
+- WSV totals after this retro: 286 rows, 233 fillable, 126W/107L, CF -$115.08, dBrier -0.0332.
