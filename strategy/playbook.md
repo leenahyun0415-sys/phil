@@ -8008,3 +8008,14 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   inside 48h of the event; this one was never re-read.
 - WSV totals after this retro: 288 rows, 235 fillable, 128W/107L, CF -$100.07, dBrier -0.0341 (this
   batch +15.01). No boundary change.
+
+## Late-window post counts: use every day in the hourly array (RETRO-20261216-1905)
+
+- Evidence, one event: Musk Dec 14-16, 65-89. `d1d555c53b02` (.60 vs .465) and `97b15ca5c5da` (.82 vs
+  .795) each sized the remaining posts from the same hours of one earlier day (17 and 8). The last ten
+  hours added 27 and the bracket lost.
+- Research check, not an estimation rule: take the same clock hours from every day in the tracker's
+  hourly array (`/api/trackings/<id>?includeStats=true`, at least four days, longer trackings too), and
+  write the list of adds in the note. For this event it was 20, 2, 12, 8, then 27.
+- OVV totals after this retro: 357 rows, 346 fillable, 142W/204L, CF +$204.48, dBrier +0.0279 (this
+  batch -5.00: `994f8573e6f0`). No boundary change.
