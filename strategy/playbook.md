@@ -7998,3 +7998,13 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   entered on 70-72pct hike pricing, one of the two sources undated; the next morning another desk had
   89-92pct before CPI. If sources differ by more than the claimed edge, there is no bet.
 - WSV totals after this retro: 286 rows, 233 fillable, 126W/107L, CF -$115.08, dBrier -0.0332.
+
+## Attendance markets: anonymous officials are not confirmation (RETRO-20261216-1305)
+
+- Evidence, n=1: `1b813bcd3226` "MBS attends the G20 Summit" was recorded at .85 from one anonymous
+  Saudi official and one US official, eight days out. It resolved No.
+- Research check, not an estimation rule: for "will X attend Y", write in the note whether X's own
+  government or office has confirmed, and how often X skipped this event before. Re-read the row
+  inside 48h of the event; this one was never re-read.
+- WSV totals after this retro: 288 rows, 235 fillable, 128W/107L, CF -$100.07, dBrier -0.0341 (this
+  batch +15.01). No boundary change.
