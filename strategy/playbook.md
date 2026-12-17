@@ -8019,3 +8019,14 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   write the list of adds in the note. For this event it was 20, 2, 12, 8, then 27.
 - OVV totals after this retro: 357 rows, 346 fillable, 142W/204L, CF +$204.48, dBrier +0.0279 (this
   batch -5.00: `994f8573e6f0`). No boundary change.
+
+## Finished events with an unreadable resolver page (RETRO-20261217-0105)
+
+- Evidence, n=1: `0f1a0780d4ee` Kai Cenat peak viewers 110-129,999 was recorded at .60 vs .8055 after
+  the event had ended. Press said 300K+, the resolver (TwitchTracker Max Viewers) was blocked, and the
+  book traded $53k a day. It resolved Yes.
+- Research check, not an estimation rule: a press figure counts as evidence only if it names the same
+  metric as the resolver. If the event is over and neither the resolver nor a same-metric source can be
+  read, record no row.
+- Totals after this retro: OVV 358 rows, 347 fillable, 142W/205L, CF +$199.48, dBrier +0.0282. WSV 291
+  rows, 235 fillable, 128W/107L, CF -$100.07, dBrier -0.0342. No boundary change.
