@@ -8034,3 +8034,14 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   read, record no row.
 - Totals after this retro: OVV 358 rows, 347 fillable, 142W/205L, CF +$199.48, dBrier +0.0282. WSV 291
   rows, 235 fillable, 128W/107L, CF -$100.07, dBrier -0.0342. No boundary change.
+
+## Unexplained price moves (RETRO-20261217-1905)
+
+- Evidence: `6ffd4de0edd3` BoE hold was cut from .24 to .08 when the book fell to .01/.02 five hours before
+  the decision with no public cause. The MPC held. The cut cost +.269 in Brier against staying at .24. With
+  the two earlier cases (DEEP-2026-10-02 rulings: one each way) the tally is 1 move right, 2 wrong.
+- Recording check, not an estimation rule: when a book moves and no public cause is found, write in the
+  note `public=<estimate from public evidence>` and `weight=<P(the move is informed)>`, so a retro can grade
+  both numbers. n=3 is too few to fix the weight.
+- Totals after this retro: OVV 359 rows, 348 fillable, 142W/206L, CF +$194.48, dBrier +0.0284. WSV 292
+  rows, 236 fillable, 129W/107L, CF -$96.87, dBrier -0.0344. No boundary change.
