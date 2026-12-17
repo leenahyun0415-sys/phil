@@ -7929,6 +7929,10 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   press source dated within 48h of recording. With no such source, occ is capped at the
   event's historical hold rate, and the row says `occ unconfirmed`. A "keynote" title
   alone does not confirm the speaker.
+- Format check (RETRO-20261217-1305, one event): for a leader meeting, occ is P(X speaks on camera
+  there), and the schedule's format sets it. `faf25d834849` (Trump-Xi, "Russia") used .75 with no
+  schedule source and recorded .42 vs .30; `90aa98100a65` read that it was a dinner, used .60 and
+  recorded .33 vs .315. It resolved No.
 
 ## Core PCE YoY: add the prior-month revision before choosing a bin (2026-12-11 13:1xZ, FULL)
 
