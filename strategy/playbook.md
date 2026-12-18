@@ -8055,3 +8055,8 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   both numbers. n=3 is too few to fix the weight.
 - Totals after this retro: OVV 359 rows, 348 fillable, 142W/206L, CF +$194.48, dBrier +0.0284. WSV 292
   rows, 236 fillable, 129W/107L, CF -$96.87, dBrier -0.0344. No boundary change.
+- RETRO-20261218-1310 adds `2d9786244b13`, BNG exactly 3 seats in the Spain GE. At about 99% counted, with the
+  CERA overseas vote still to come, the public read was about .45. The book moved from .755 to .86 with no cause
+  found, and the row was shaded up to .55. It resolved No, and the shade cost .100 Brier. **Tally: 1 move right,
+  3 wrong.** In the last two cases the move came close to resolution and the public evidence pointed the other
+  way. Still a recording check: n=4 is too few to set a weight.
