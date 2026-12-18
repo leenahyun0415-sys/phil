@@ -2265,6 +2265,16 @@ move as favorable or adverse.
      of the two, and prefer superseding close to the settle over a single
      read hours out. Both rows won, so this is a calibration lesson
      (own Brier 0.0064 vs market 0.0042 on the early row), not a P&L one.
+   - **WTI daily-close rows on a front-month expiry day: check the Pyth
+     roll time before shading for it (RETRO-20261218-0110).** The Dec 17
+     ladder rows recorded at 01:07Z and 07:09Z each shaded .03-.06 off the
+     Jan-contract number for "Pyth's active month may already be Feb (not
+     checked)". The 13:09Z read found Pyth UWTI rolls at 17:30 ET on the
+     expiry day, after the 17:00 ET close, so the settling price was Jan.
+     All seven rows resolved Yes. The shade was a guess about a fact that
+     one lookup settles: look up the roll time and price the contract that
+     settles. Don't record a hedge for a roll you didn't check. n=1 event;
+     this is a research step, not an estimation rule.
 5. **Check the live book first** (`python3 strategy/tools/quote.py
    <clob_token_id>`, token ids are in scan output; if the sandbox blocks it,
    `curl -s "https://clob.polymarket.com/book?token_id=<id>" -o work/book_<x>.json`
