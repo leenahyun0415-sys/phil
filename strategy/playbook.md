@@ -8060,3 +8060,9 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   found, and the row was shaded up to .55. It resolved No, and the shade cost .100 Brier. **Tally: 1 move right,
   3 wrong.** In the last two cases the move came close to resolution and the public evidence pointed the other
   way. Still a recording check: n=4 is too few to set a weight.
+- RETRO-20261219-1905 adds `2045ea742b29`, Musk Dec 17-19 90-114. The book leaned to 115+ ten hours before the
+  close with no cause found. The row was shaded from mid .30 toward public .50 (weight .3) to .45, and it
+  resolved No. The shade cost .1125 Brier. **Tally: 1 move right, 4 wrong.** Research check (not a rule):
+  when the resolver is a live public feed (postcount tracker, AAA daily), "no public cause found" usually
+  means I didn't read the feed recently enough. Re-read the feed at quote time before writing `public=`,
+  and if you can't, write `weight=` at .8 or higher.
