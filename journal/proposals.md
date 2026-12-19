@@ -5296,3 +5296,16 @@ This cycle's screener error rate should not be read as subagent failures.
 Asks: (a) collect should refuse, writing nothing, when an out file is missing, unless a flag such as
 --allow-missing is passed; (b) repeats ask (b) of the 2026-12-06 entry: report unwritten batches as
 "missing", not "malformed".
+
+## 2026-12-19 01:5xZ: wide-book last-trade benchmark used a pre-move trade (FULL, operator machine)
+
+Evidence: forecast 9d2d3332ed15 (Silver HIGH $44, week of Dec 14), recorded 2026-12-17T13:09Z,
+est .88. The live book was bid .80 / ask .95 (mid .875, spread .15), and the last trade was .45, from
+before that morning's rally. Because the spread was over $0.10, P5/#17 benchmarked the row to the
+.45 last trade. The leg settled No: dBrier +0.572 against the last trade, +0.009 against the mid.
+Sibling d25f22352da8 ($45, est .44; book .43/.54, last trade .28) shows the same shape: +0.115
+against the last trade, -0.042 against the mid. Together the two rows account for more than all of
+the touch family's +0.39 this window (RETRO-20261219-0150).
+Ask (LOW): when the last trade lies outside the live bid/ask at record, clamp the wide-book benchmark
+into [bid, ask], or fall back to the mid. A trade outside the current book is stale by construction.
+The two prints above would be scored on the information the book held.
