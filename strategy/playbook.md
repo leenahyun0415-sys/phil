@@ -8066,3 +8066,11 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   when the resolver is a live public feed (postcount tracker, AAA daily), "no public cause found" usually
   means I didn't read the feed recently enough. Re-read the feed at quote time before writing `public=`,
   and if you can't, write `weight=` at .8 or higher.
+- RETRO-20261220-0106: the counter has been tracking **whether the shade helped**, not whether the move was
+  right (the Musk case had the move right and was counted "wrong"). Restated by event: **shade helped 2, hurt
+  4.** New: `c0530fa67fc2` Vance "Charlie/Kirk" 10+, book .10/.41 (mid .245, liq ~$480, no live feed), shaded
+  toward public .50 to .45, resolved Yes, so the shade helped against the mid. `dc6485bc4d7e` (Musk 115-139,
+  the sibling bin of 2045ea742b29, same tick) hurt the same way; it is the same event, so it is not counted
+  again. Split to watch: the shade that helped was on a thin book with a spread over 10c and no live feed
+  (the edge board's thin-Real cells). The shades that hurt were on liquid books or live-feed resolvers. Still
+  a recording check: n=6.
