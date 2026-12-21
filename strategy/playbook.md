@@ -8074,3 +8074,6 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   again. Split to watch: the shade that helped was on a thin book with a spread over 10c and no live feed
   (the edge board's thin-Real cells). The shades that hurt were on liquid books or live-feed resolvers. Still
   a recording check: n=6.
+- Veto totals after RETRO-20261221-1345: OVV 364 rows, 145W/208L, CF +$197.73, dBrier +0.0277 (this batch
+  +5.64: `89f6005e97d6` AUS-NZ draw, No). WSV 295 rows, 132W/107L, CF -$85.78, dBrier -0.0349 (this batch:
+  `a4425814e751` Fear & Greed 45-55, No). No boundary change.
