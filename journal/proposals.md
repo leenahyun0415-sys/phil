@@ -5309,3 +5309,17 @@ the touch family's +0.39 this window (RETRO-20261219-0150).
 Ask (LOW): when the last trade lies outside the live bid/ask at record, clamp the wide-book benchmark
 into [bid, ask], or fall back to the mid. A trade outside the current book is stale by construction.
 The two prints above would be scored on the information the book held.
+
+## 2026-12-21 20:2xZ: core/scan.py has no overall time limit, so a slow network leaves a FULL with no pool (operator machine)
+
+Evidence: three operator FULLs lost steps 4-6 to a scan that did not finish. 2026-12-13 (scan hung,
+log-only commit); 2026-12-20 19:01Z FULL (the shell stalled, steps 4-6 not run); today's 19:07Z FULL ran
+`core/scan.py --hours 336 --limit 800` twice. The first got 0 of 7 queries done in 15 min. The second
+finished liquid-multiday 88, by-liquidity 298 and active-today 393, then sat on query 4 until it was
+killed at 25 min. The runner lease (50 min) ran out before either run finished. `pmapi.get_json` allows
+30 s x 3 tries per page and scan pages up to 8 x 100 per query, so one query can take about 12 minutes
+with no output, and the whole scan has no ceiling.
+Ask (MEDIUM): give scan.py a wall-clock budget (for example 8 minutes, `--deadline`). When it runs out,
+stop paging, print `scan: deadline hit after <label>`, and emit what it has, so screen.py prepare opens
+the funnel row on a partial pool instead of the cycle having no pool. A per-request timeout under 30 s on
+gamma pages would also help.
