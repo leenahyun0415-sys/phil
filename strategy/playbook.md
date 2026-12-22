@@ -8077,3 +8077,15 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
 - Veto totals after RETRO-20261221-1345: OVV 364 rows, 145W/208L, CF +$197.73, dBrier +0.0277 (this batch
   +5.64: `89f6005e97d6` AUS-NZ draw, No). WSV 295 rows, 132W/107L, CF -$85.78, dBrier -0.0349 (this batch:
   `a4425814e751` Fear & Greed 45-55, No). No boundary change.
+
+## Box-office ladders: presale centre early, opening-day multiplier late (RETRO-20261222-0704)
+
+- Research check, not an estimation rule (`boxoffice-mid` stays the shadow rule; score.py decides it).
+  n=1 film: Avengers: Doomsday opened in 365-375.
+- Before opening, the presale-tracker centre (~$370-400M) beat a book that priced a record: the 400m+
+  rows at .45/.70/.62/.42 against books of .87/.93/.83/.61 all resolved No.
+- After previews or Friday actuals, price the remaining brackets from the range of comparable
+  opening-day multipliers, written in the note, and not from a fixed sd around a pre-release centre.
+  `7c805a5aa1ce` (300-340 at .27 vs .075 after 72M+ previews) kept the old sd 35 and was the worst row.
+- WSV totals after this retro: 296 rows, 132W/108L, CF -$90.78 (this batch -5.00: `edee92dc86a7` quake
+  <=6, No). dBrier not recomputed (reconcile.py permission-blocked). No boundary change.
