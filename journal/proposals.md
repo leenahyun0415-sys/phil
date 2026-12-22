@@ -5323,3 +5323,10 @@ Ask (MEDIUM): give scan.py a wall-clock budget (for example 8 minutes, `--deadli
 stop paging, print `scan: deadline hit after <label>`, and emit what it has, so screen.py prepare opens
 the funnel row on a partial pool instead of the cycle having no pool. A per-request timeout under 30 s on
 gamma pages would also help.
+
+Addendum 2026-12-22 01:5xZ (operator FULL): the stall is not scan-only. `core/resolve.py` ran 20 min
+(10 foreground + 10 background cap) with no output and no ledger/forecast writes, and was killed;
+`core/score.py` (offline) took over 5 min; `date -u` and `git status` returned in seconds. So the
+operator machine is slow on Python + network work as a whole on these evenings, not just on gamma paging.
+Same ask for resolve.py: a wall-clock budget plus a progress line per N markets, so a partial settle
+commits instead of nothing. Fourth operator FULL in two days with steps 1-6 lost or partial.
