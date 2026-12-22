@@ -7998,6 +7998,16 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   not extrapolate a short downtrend. Hormuz is bursty: single days of 7, 8 and 12 sit among days of
   0 to 2, so price "N+ on any day" from the count of such days.
 - The feed was published through Sunday Dec 13 by Wednesday 01Z. Extend the table each week.
+- Extended RETRO-20261222-1905 (feed read Dec 22 19Z, latest day Dec 20). Dec 14 week: Panama 193,
+  Bab el-Mandeb 200, Hormuz 26, Malacca 1492 (Malacca Dec 7 week 1612). Eight weeks Oct 26 - Dec 14:
+  Panama mean 193.5 sd 3.1; Bab 189.4 sd 10.9 (last four 178 210 184 200, mean 193); Hormuz 22.1 sd
+  6.7 (26 two weeks running).
+- Evidence, one week of four feeds: rows recorded before any in-window day was published lost to the
+  book on 5 of 7 events (Hormuz, Malacca and Bab high; Panama low). The book likely reads live AIS that
+  the lagged feed lacks. Research check, not an estimation rule (`knife-edge-mid` is the shadow rule
+  that covers this shape): when my table centre and the book disagree on a week with no published
+  day, write the last four weeks' mean next to the full-table mean in the note, and cite any
+  traffic-trend report (Lloyd's List called the Bab recovery) instead of leaving it out of the number.
 - OVV totals after this retro: 356 rows, 345 fillable, 142W/203L, CF +$209.48, dBrier +0.0278. WSV:
   285 rows, 232 fillable, 126W/106L, CF -$110.08, dBrier -0.0336. No boundary change.
 
@@ -8074,6 +8084,10 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   again. Split to watch: the shade that helped was on a thin book with a spread over 10c and no live feed
   (the edge board's thin-Real cells). The shades that hurt were on liquid books or live-feed resolvers. Still
   a recording check: n=6.
+- RETRO-20261222-1905 adds `7191b9e4b558`, Panama 195+ Dec 14 week. The book rose .425 -> .755 with no
+  public cause; public=.58, weight=.4 gave .64. The week printed 193 (No); the shade cost .073 Brier.
+  **Shade helped 2, hurt 5.** Thin book (~$550) but a 4c spread and a lagged feed, so it does not fit
+  the thin-and-wide split above and weakens it. Still a recording check: n=7.
 - Veto totals after RETRO-20261221-1345: OVV 364 rows, 145W/208L, CF +$197.73, dBrier +0.0277 (this batch
   +5.64: `89f6005e97d6` AUS-NZ draw, No). WSV 295 rows, 132W/107L, CF -$85.78, dBrier -0.0349 (this batch:
   `a4425814e751` Fear & Greed 45-55, No). No boundary change.
@@ -8089,3 +8103,15 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   `7c805a5aa1ce` (300-340 at .27 vs .075 after 72M+ previews) kept the old sd 35 and was the worst row.
 - WSV totals after this retro: 296 rows, 132W/108L, CF -$90.78 (this batch -5.00: `edee92dc86a7` quake
   <=6, No). dBrier not recomputed (reconcile.py permission-blocked). No boundary change.
+
+## AAA gas touch rows: do not extend the pump drift through a crude turn (RETRO-20261222-1905)
+
+- Evidence, n=1: `a5437efe86d9` "US gas hits $3.35 (High) in December" was recorded at .12 on Dec 21
+  (AAA 3.3424, falling ~1.1c/day, needed +0.8c). The note recorded WTI Feb up from 75.7 to 80.7 since
+  Dec 15 and still extended the decline. It resolved Yes inside two days. Same drift-model failure as
+  RETRO-20261020-1615, opposite direction.
+- Research check, not an estimation rule: when crude or RBOB moved more than 5% against the pump drift
+  in the prior 10 days, write the move and the 1-2 week pass-through lag in the note and price a turn
+  inside the window as live, not as a tail.
+- WSV totals after this retro: 297 rows, 132W/109L, CF -$95.78, dBrier -0.0321 (this batch -5.00:
+  `a5437efe86d9`, No buy at .78 lost). No OVV row settled. No boundary change.
