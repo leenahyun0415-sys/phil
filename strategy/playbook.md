@@ -7960,6 +7960,13 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
 - Source: `https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PCEPILFE&cosd=2025-01-01&vintage_date=YYYY-MM-DD`
   (reachable). One year of vintages: grade at the Dec 23 print (`8b02cee45f78`, `ad7a303580df`) and
   drop the term if the next two revisions are not positive.
+- Nov 2026 print (RETRO-20261223-1900): core y/y printed 3.4, consistent with the term; the actual Oct
+  revision was not read (fetch blocked) - read it from ALFRED at the next FULL before counting it.
+- Research check, not an estimation rule (RETRO-20261223-1900, one release): (1) never back a headline
+  PCE m/m centre out of one house's y/y tracker; until two m/m nowcasts or a consensus exist, use
+  sd >= .08. Dec 11 centre 0.00 put <=0.0 at .78 vs book .365; the consensus and print were 0.1.
+  (2) after a PPI surprise keep core m/m sd >= .05: sd .04 with centre .243 swung 0.3 to .40 (book .29)
+  and 0.2 to .58 (book .67); the print was 0.2.
 
 - WSV totals after RETRO-20261208-1905 (`core/counterfactual.py ledger --skip-reason
   wide-spread-veto`): 282 rows, 229 fillable, 123W/106L, CF -$116.11 (this batch +3.17:
