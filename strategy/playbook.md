@@ -8103,6 +8103,11 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   `7c805a5aa1ce` (300-340 at .27 vs .075 after 72M+ previews) kept the old sd 35 and was the worst row.
 - WSV totals after this retro: 296 rows, 132W/108L, CF -$90.78 (this batch -5.00: `edee92dc86a7` quake
   <=6, No). dBrier not recomputed (reconcile.py permission-blocked). No boundary change.
+- RETRO-20261223-0700 (higher-brackets ladder, 9 rows, same film): the <400m chain confirms the split.
+  The presale rows at .60/.30/.38/.58 (books .145/.065/.174/.39) all resolved Yes, as did the 445-460 row
+  at .11 vs .26 (No). In the two days before opening, the book moved first: .72 vs .79 and .83 vs .95,
+  both resolved Yes. So when the final tracking revisions land (Dec 16-17 here), move to the book's
+  side at least as far as the revision implies, rather than half-way. Still a research check, still n=1 film.
 
 ## AAA gas touch rows: do not extend the pump drift through a crude turn (RETRO-20261222-1905)
 
