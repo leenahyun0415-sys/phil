@@ -8115,6 +8115,10 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   at .11 vs .26 (No). In the two days before opening, the book moved first: .72 vs .79 and .83 vs .95,
   both resolved Yes. So when the final tracking revisions land (Dec 16-17 here), move to the book's
   side at least as far as the revision implies, rather than half-way. Still a research check, still n=1 film.
+- RETRO-20261224-0100 (combined Dune 3 + Doomsday ladder, 4 rows): won 400-450 at .28 vs .19 and beat the
+  book's record pricing (450-500 at .52 vs .81, No). The centre was still about 30-50M high, and .27 on 500-550 hurt. On a
+  two-film combined ladder, take the second film's range from its trackers (not one press point) and add it to the
+  first film's sd, then write both ranges in the note. Research check, same event cluster, n=1.
 
 ## AAA gas touch rows: do not extend the pump drift through a crude turn (RETRO-20261222-1905)
 
