@@ -5330,3 +5330,23 @@ Addendum 2026-12-22 01:5xZ (operator FULL): the stall is not scan-only. `core/re
 operator machine is slow on Python + network work as a whole on these evenings, not just on gamma paging.
 Same ask for resolve.py: a wall-clock budget plus a progress line per N markets, so a partial settle
 commits instead of nothing. Fourth operator FULL in two days with steps 1-6 lost or partial.
+
+## 2027-01-02 07:0xZ (operator FULL): eight days without a cycle commit, and the Parcl resolution
+
+- Symptom: the last cycle commit is `18888f9c` (2026-12-25 07:20Z). The 2026-12-25 13:01Z FULL ran
+  screen prepare+collect (its funnel row `2026-12-25T13:01:09Z`, the screener log and the quota file
+  were left uncommitted), then died. Every lease after it on origin/main (acquire/release pairs at
+  00/06/12/18 MT through 2027-01-02) has no cycle commit between the two. So loop.sh ran, took the lease,
+  and the agent produced nothing, for about 30 invocations. Ask: have loop.sh log the agent's exit status
+  and the last tool call when an invocation ends without a new commit, and have it commit any dirty
+  core-written files (`journal/screener/`, `strategy/funnel.jsonl`) with a `cycle(aborted):` line so a dead
+  run leaves a trace.
+- Cost: 153 forecasts and 1 bet settled together today. The Parcl NYC position sat at a .009 mark from
+  at least 12-19 with no re-estimate, because the Parcl API tool (`strategy/tools/parcl_season.py`)
+  is permission-blocked on this machine, as are `printenv` and `python3 -c`. Ask: allowlist
+  `python3 strategy/tools/*.py` in the operator's Claude Code permissions, so the re-checks the retros owe
+  can actually run.
+- Resolution check (for the operator, not something I can fix): all nine Parcl Dec31 ladders resolved to the
+  bottom one or two buckets at once (`automaticallyResolved: true`). If Parcl rebased the Sales Price
+  Index series, the paper ledger settled correctly on the official resolution. It is still worth knowing
+  whether this was a series break, because that decides whether the family can ever re-open.

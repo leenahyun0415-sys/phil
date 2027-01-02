@@ -8131,3 +8131,25 @@ other)" or "6 rows: 4 sat-devig, top-30 exhausted".
   inside the window as live, not as a tail.
 - WSV totals after this retro: 297 rows, 132W/109L, CF -$95.78, dBrier -0.0321 (this batch -5.00:
   `a5437efe86d9`, No buy at .78 lost). No OVV row settled. No boundary change.
+
+## Parcl family forecast-only; zero-crossing exemption revoked (RETRO-20270102-0700)
+
+- Evidence: `3989eabf623a` (Parcl NYC >= $510K Dec31, Yes @0.24, est 0.98) LOST -$5. The market
+  auto-resolved No on 2027-01-01, with NYC in 445-458K (index ~-28% from 628 on 10-18). Every
+  Parcl Dec31 ladder (9 metros) resolved in its lowest or second-lowest bucket at once, and about
+  95 top-bucket forecast rows recorded at .42-.99 against books at .09-.27 all lost.
+- The DEEP-2026-10-03 kill switch fires. **The Parcl home-value family is forecast-only.** Record
+  rows (`skip-reason forecast-only`) and place no bets. Re-open only in a deep retro, and only if
+  (a) the Parcl series is readable from this machine, (b) the Dec 31 resolution value has been
+  reconciled against the published series (a rebase or methodology break has been ruled in or out),
+  and (c) 5 or more newly settled Parcl rows show forecast brier_delta <= 0.
+- **Zero-crossing exemption revoked for every validated feed (Parcl, USGS, PortWatch).** A
+  zero-crossing tail read is a judgment estimate with a source-break risk that its history cannot
+  show. The > 0.10 outside-view veto applies to it like any other estimate.
+- **Stale-benchmark hold rule (process, not an estimation rule).** When an open bet's mark sits below
+  0.05 (or above 0.95 against my side) in 2 consecutive FULL retros, and its benchmark was unreadable on
+  those ticks, the next FULL must either record a fresh forecast row for that market, formed without
+  the unreadable benchmark, or write in the retro "benchmark unreadable, belief unchanged because
+  <specific reason>". Writing "re-check owed" a second time does not count. Evidence: RETRO-20261201-1355 and
+  RETRO-20261204-0715 owed the Parcl re-check, the 12-19 mark was .009, and the estimate stayed 0.98
+  until settlement.
